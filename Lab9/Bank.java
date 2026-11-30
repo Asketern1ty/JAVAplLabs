@@ -38,7 +38,6 @@ public class Bank {
             return;
         }
 
-        // Однаковий порядок блокування усуває можливість deadlock.
         Account first = from.id < to.id ? from : to;
         Account second = from.id < to.id ? to : from;
 
@@ -59,7 +58,6 @@ public class Bank {
         }
     }
 
-    // Паралельний підрахунок загальної суми за допомогою Fork/Join.
     private static class SumTask extends RecursiveTask<Long> {
         private final Account[] accounts;
         private final int start;
@@ -102,14 +100,12 @@ public class Bank {
 
         ForkJoinPool sumPool = new ForkJoinPool();
         try {
-            // Суму підраховуємо лише до та після всіх переказів.
             long before = sumPool.invoke(new SumTask(accounts, 0, accounts.length));
             System.out.println("Total before transfers: " + before);
 
             CountDownLatch start = new CountDownLatch(1);
             List<Future<?>> futures = new ArrayList<>();
 
-            // Java 21: кожен переказ виконується в окремому віртуальному потоці.
             try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
                 try {
                     for (int i = 0; i < THREAD_COUNT; i++) {
