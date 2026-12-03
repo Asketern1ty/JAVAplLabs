@@ -8,7 +8,6 @@ public class StringReflection {
         Field value = String.class.getDeclaredField("value");
         value.setAccessible(true);
 
-        // Java 8: char[]; Java 9+: byte[] та поле coder.
         if (value.getType() == char[].class) {
             value.set(target, replacement.toCharArray());
         } else {
@@ -25,7 +24,6 @@ public class StringReflection {
             hashIsZero.setAccessible(true);
             hashIsZero.setBoolean(target, false);
         } catch (NoSuchFieldException ignored) {
-            // У старих версіях Java цього поля немає.
         }
     }
 
