@@ -185,7 +185,6 @@ public class Task3Encryption {
     }
 
     public static void main(String[] args) {
-        // Налаштування кодування консолі
         Console console = System.console();
 
         Charset terminalCharset = Charset.forName(
